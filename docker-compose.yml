@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: my-postgres
+    env_file:
+      - ./gw-exchanger/config.env
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - adminadmin-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d test_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  main:
+    build:
+      context: .
+      dockerfile: ./gw-exchanger/Dockerfile
+    container_name: gw-exchanger
+    env_file:
+      - ./gw-exchanger/config.env
+    ports:
+      - "50051:50051"
+    networks:
+      - adminadmin-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+
+networks:
+  adminadmin-network:
+    driver: bridge
