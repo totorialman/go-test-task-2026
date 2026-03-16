@@ -1,14 +1,14 @@
+
 services:
-  postgres:
+  postgres-gw-exchanger:
     image: postgres:15
-    container_name: my-postgres
+    container_name: my-postgres-exchanger  
     env_file:
       - ./gw-exchanger/config.env
-
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata-exchanger:/var/lib/postgresql/data 
     ports:
-      - "5432:5432"
+      - "5432:5432" 
     networks:
       - adminadmin-network
     healthcheck:
@@ -17,7 +17,24 @@ services:
       timeout: 5s
       retries: 5
 
-  main:
+  postgres-gw-currency-wallet:
+    image: postgres:15
+    container_name: my-postgres-wallet    
+    env_file:
+      - ./gw-currency-wallet/config.env
+    volumes:
+      - pgdata-wallet:/var/lib/postgresql/data 
+    ports:
+      - "5433:5432" 
+    networks:
+      - adminadmin-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myuser -d test_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  main-gw-exchanger:
     build:
       context: .
       dockerfile: ./gw-exchanger/Dockerfile
@@ -29,11 +46,101 @@ services:
     networks:
       - adminadmin-network
     depends_on:
-      postgres:
+      postgres-gw-exchanger:
         condition: service_healthy
+  
+  main-gw-currency-wallet:
+    build:
+      context: .
+      dockerfile: ./gw-currency-wallet/Dockerfile
+    container_name: gw-currency-wallet
+    env_file:
+      - ./gw-currency-wallet/config.env
+    ports:
+      - "8080:8080"
+    networks:
+      - adminadmin-network
+    depends_on:
+      postgres-gw-currency-wallet:
+        condition: service_healthy
+      main-gw-exchanger:
+        condition: service_started
+      kafka:
+        condition: service_started
+    restart: unless-stopped
+  
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - adminadmin-network
+    restart: no
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    networks:
+      - adminadmin-network
+    healthcheck:  
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    restart: no
+
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - adminadmin-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  gw-notification:
+    build:
+      context: .
+      dockerfile: ./gw-notification/Dockerfile
+    container_name: gw-notification-service
+    env_file:
+      - ./gw-notification/config.env
+    depends_on:
+      kafka:
+        condition: service_healthy  
+      mongodb:
+        condition: service_healthy
+    networks:
+      - adminadmin-network
+    restart: unless-stopped  
 
 volumes:
-  pgdata:
+  pgdata-exchanger: 
+  pgdata-wallet:
+  mongodb_data:
 
 networks:
   adminadmin-network:

@@ -1,0 +1,254 @@
+{
+	"info": {
+		"_postman_id": "ea0b2e34-f303-40c9-bb4a-2570e22204d3",
+		"name": "go-test-task-2026",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "51522766",
+		"_collection_link": "https://tutorialmanplay-9991040.postman.co/workspace/tutorialman-stream's-Workspace~5165abd2-17e1-4582-87b0-ab28050f33bc/collection/51522766-ea0b2e34-f303-40c9-bb4a-2570e22204d3?action=share&source=collection_link&creator=51522766"
+	},
+	"item": [
+		{
+			"name": "localhost:8080/api/v1/register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"user1\",\n  \"password\": \"Test2025$\",\n  \"email\": \"workbook2003@gmail.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/register",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "localhost:8080/api/v1/login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"username\":\"user1\",\n\"password\":\"Test2025$\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/login",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/v1/balance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzM3MDkwMzIsImlkIjoiOTJmOTdhZTktZGYzMS00Zjk2LTkxNGYtZTFkNWJmN2E5N2MyIiwibG9naW4iOiJ1c2VyMSJ9.Wj9ppDhPoIEZECKWQVqeqQWRNis8dpCjy38nzcMSqr4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/balance",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"balance"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/v1/exchange/rates",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzM2ODYxNDksImlkIjoiODZiY2ExYzEtZTlmNC00NDRlLWI0NzItNjk3ZmJkZGRiZTAyIiwibG9naW4iOiJ1c2VyMSJ9.YwLgoTRDXQSmz9LsUPonwh-lktqKNZEdlVFt7zgZua4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/exchange/rates",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"exchange",
+						"rates"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/v1/wallet/deposit",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzM3MDkwMzIsImlkIjoiOTJmOTdhZTktZGYzMS00Zjk2LTkxNGYtZTFkNWJmN2E5N2MyIiwibG9naW4iOiJ1c2VyMSJ9.Wj9ppDhPoIEZECKWQVqeqQWRNis8dpCjy38nzcMSqr4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"amount\":10000000,\"currency\":\"USD\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/wallet/deposit",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"wallet",
+						"deposit"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/v1/wallet/withdraw",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzM3MDkwMzIsImlkIjoiOTJmOTdhZTktZGYzMS00Zjk2LTkxNGYtZTFkNWJmN2E5N2MyIiwibG9naW4iOiJ1c2VyMSJ9.Wj9ppDhPoIEZECKWQVqeqQWRNis8dpCjy38nzcMSqr4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"amount\":50,\"currency\":\"USD\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/wallet/withdraw",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"wallet",
+						"withdraw"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/v1/exchange",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzM3MDkwMzIsImlkIjoiOTJmOTdhZTktZGYzMS00Zjk2LTkxNGYtZTFkNWJmN2E5N2MyIiwibG9naW4iOiJ1c2VyMSJ9.Wj9ppDhPoIEZECKWQVqeqQWRNis8dpCjy38nzcMSqr4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"from_currency\":\"USD\",\"to_currency\":\"RUB\",\"amount\":35000}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/exchange",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"exchange"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
